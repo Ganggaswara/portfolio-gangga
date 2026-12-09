@@ -4,6 +4,7 @@ import blog2Image from '../assets/blog/blog2.webp';
 import routerUsage from '../assets/blog/9router-usage.webp';
 import routerCover from '../assets/blog/9router-hero.webp';
 import openclawCover from '../assets/blog/openclaw-hero.webp';
+import jenkinsCover from '../assets/blog/jenkinsfile-thumbnail.svg';
 
 export type Cover = 'aurora' | 'grid' | 'beam';
 
@@ -30,6 +31,170 @@ interface RawPost {
 }
 
 const posts: RawPost[] = [
+  {
+    slug: 'mengenal-jenkinsfile-pipeline-sebagai-kode',
+    date: '2026-11-12',
+    tags: ['DevOps', 'CI/CD', 'Jenkins'],
+    readMinutes: 9,
+    cover: 'grid',
+    image: jenkinsCover,
+    title: {
+      id: 'Mengenal Jenkinsfile: Otomatisasi CI/CD Pipeline sebagai Kode',
+      en: 'Getting to Know the Jenkinsfile: Automating CI/CD Pipelines as Code',
+    },
+    excerpt: {
+      id: 'Pipeline Jenkins bukan lagi diklik manual di dashboard, melainkan ditulis sebagai file yang ikut tersimpan di repository.',
+      en: 'A Jenkins pipeline is no longer clicked manually in a dashboard, it is written as a file that lives inside the repository.',
+    },
+    body: {
+      id: [
+        'Kalau dulu pipeline build dan deploy dibuat dengan mengklik menu di dashboard Jenkins, sekarang cara yang dianggap standar adalah menuliskannya sebagai file. File itulah yang disebut Jenkinsfile. Isinya definisi lengkap sebuah pipeline: apa yang harus dijalankan, dalam urutan apa, dan dengan kondisi seperti apa.',
+        'Pendekatan ini dikenal sebagai Pipeline as Code. Pipeline diperlakukan sama seperti kode aplikasi: disimpan di Git, direview lewat pull request, punya riwayat perubahan, dan bisa dikembalikan ke versi sebelumnya kalau ada masalah. Konfigurasi berhenti menjadi pengetahuan yang hanya diingat satu orang, dan mulai menjadi bagian dari repository.',
+        { type: 'h2', text: 'Declarative atau Scripted?' },
+        'Jenkins mengenal dua gaya penulisan. Scripted Pipeline adalah gaya lama berbasis Groovy murni, fleksibel tetapi cepat rumit karena semuanya ditulis sebagai logika program. Declarative Pipeline adalah gaya yang lebih baru dan terstruktur, dibuka dengan blok pipeline, dan menjadi pilihan paling umum karena lebih mudah dibaca serta dipahami anggota tim baru.',
+        'Untuk sebagian besar kebutuhan, Declarative sudah cukup. Gaya ini memaksa struktur yang jelas: ada agent, ada stages, ada steps. Kalau suatu saat butuh logika yang benar-benar khusus, script di dalam blok script tetap bisa dipakai tanpa harus menulis seluruh pipeline dengan gaya Scripted.',
+        { type: 'h2', text: 'Struktur Dasar Jenkinsfile' },
+        'Berikut contoh Jenkinsfile Declarative yang sederhana. Isinya tiga tahap yang paling sering dipakai: build, test, dan deploy. File ini diletakkan di root repository dengan nama Jenkinsfile, lalu Jenkins akan membacanya setiap kali ada perubahan.',
+        {
+          type: 'code',
+          lang: 'groovy',
+          code: `pipeline {
+  agent any
+
+  stages {
+    stage('Build') {
+      steps {
+        sh 'npm ci'
+        sh 'npm run build'
+      }
+    }
+
+    stage('Test') {
+      steps {
+        sh 'npm test -- --ci'
+      }
+    }
+
+    stage('Deploy') {
+      when {
+        branch 'main'
+      }
+      steps {
+        sh './scripts/deploy.sh'
+      }
+    }
+  }
+
+  post {
+    always {
+      echo 'Pipeline selesai.'
+    }
+  }
+}`,
+        },
+        { type: 'h2', text: 'Membaca Blok Demi Blok' },
+        'Kode di atas terlihat panjang, tetapi sebenarnya hanya terdiri dari beberapa blok yang saling membungkus. Kalau dibaca dari luar ke dalam, maksudnya cukup jelas:',
+        {
+          type: 'list',
+          items: [
+            'pipeline adalah pembungkus utama. Semua definisi Declarative berada di dalam blok ini.',
+            'agent menentukan di mana pipeline berjalan. agent any berarti Jenkins boleh memakai node yang tersedia.',
+            'stages berisi daftar tahapan. Setiap stage adalah satu langkah besar yang muncul sebagai kotak tersendiri di dashboard.',
+            'steps adalah isi sebenarnya dari sebuah stage, berupa perintah yang dijalankan. Di contoh ini perintah shell seperti npm ci dan npm run build.',
+            'when menambahkan kondisi. Pada tahap Deploy, pipeline hanya berjalan kalau branch-nya main.',
+            'post adalah blok opsional untuk pekerjaan setelah semua stage selesai, misalnya mengirim notifikasi atau menyimpan laporan.',
+          ],
+        },
+        'Urutan eksekusinya mengikuti urutan stage dari atas ke bawah. Kalau satu stage gagal, stage berikutnya tidak dijalankan dan pipeline ditandai gagal. Perilaku ini penting karena membuat masalah terdeteksi sedini mungkin, bukan setelah aplikasi terlanjur di-deploy.',
+        { type: 'h2', text: 'Kenapa Jenkinsfile Penting untuk Tim' },
+        'Ada beberapa alasan Jenkinsfile akhirnya menjadi standar, bukan sekadar tren:',
+        {
+          type: 'list',
+          items: [
+            'Konsisten. Semua orang menjalankan langkah yang sama persis, karena pipeline tidak lagi bergantung pada ingatan atau kebiasaan masing-masing developer.',
+            'Tersimpan di version control. Perubahan pipeline tercatat di Git, bisa dibandingkan, dan bisa dikembalikan seperti kode biasa.',
+            'Minim human error. Deploy manual rawan langkah terlewat. Dengan Jenkinsfile, urutan build sampai deploy dijalankan mesin tanpa perlu diulang dari nol.',
+            'Mudah direview. Perubahan pipeline bisa dibahas di pull request, sama seperti perubahan fitur.',
+            'Mudah direplikasi. Repository baru bisa memakai pola Jenkinsfile yang sama tanpa menyusun ulang konfigurasi dari awal.',
+          ],
+        },
+        'Kesimpulannya, Jenkinsfile bukan sekadar file konfigurasi tambahan. Ia adalah dokumentasi hidup dari cara tim merilis perangkat lunak. Selama file itu ikut dirawat bersama kode, pipeline akan terus mencerminkan proses yang benar-benar dipakai, bukan proses yang hanya ada di kepala seseorang.',
+      ],
+      en: [
+        'Once, build and deploy pipelines were created by clicking through the Jenkins dashboard. The standard approach now is to write them as a file. That file is the Jenkinsfile. It holds the full definition of a pipeline: what to run, in which order, and under which conditions.',
+        'This approach is known as Pipeline as Code. The pipeline is treated like application code: stored in Git, reviewed through pull requests, kept with a change history, and reversible to a previous version when something breaks. Configuration stops being knowledge held by one person and becomes part of the repository.',
+        { type: 'h2', text: 'Declarative or Scripted?' },
+        'Jenkins knows two styles. Scripted Pipeline is the older Groovy-based style: flexible, but quick to get complicated because everything is written as program logic. Declarative Pipeline is the newer, structured style, opened with a pipeline block, and it is the most common choice because it is easier to read and understand for newcomers.',
+        'For most needs, Declarative is enough. It enforces a clear structure: an agent, stages, and steps. If you eventually need truly custom logic, a script block inside the pipeline still works without rewriting the whole thing in the Scripted style.',
+        { type: 'h2', text: 'Basic Jenkinsfile Structure' },
+        'Here is a simple Declarative Jenkinsfile. It contains the three most common stages: build, test, and deploy. The file sits at the repository root with the name Jenkinsfile, and Jenkins reads it every time a change arrives.',
+        {
+          type: 'code',
+          lang: 'groovy',
+          code: `pipeline {
+  agent any
+
+  stages {
+    stage('Build') {
+      steps {
+        sh 'npm ci'
+        sh 'npm run build'
+      }
+    }
+
+    stage('Test') {
+      steps {
+        sh 'npm test -- --ci'
+      }
+    }
+
+    stage('Deploy') {
+      when {
+        branch 'main'
+      }
+      steps {
+        sh './scripts/deploy.sh'
+      }
+    }
+  }
+
+  post {
+    always {
+      echo 'Pipeline finished.'
+    }
+  }
+}`,
+        },
+        { type: 'h2', text: 'Reading It Block by Block' },
+        'The code looks long, but it is really just a few blocks nested inside each other. Read from the outside in, the intent is fairly clear:',
+        {
+          type: 'list',
+          items: [
+            'pipeline is the main wrapper. Every Declarative definition lives inside this block.',
+            'agent decides where the pipeline runs. agent any means Jenkins may use any available node.',
+            'stages holds the list of stages. Each stage is one major step, shown as its own box on the dashboard.',
+            'steps is the actual content of a stage: the commands to execute. Here they are shell commands like npm ci and npm run build.',
+            'when adds a condition. In the Deploy stage, the pipeline only runs if the branch is main.',
+            'post is an optional block for work after all stages finish, such as sending notifications or saving reports.',
+          ],
+        },
+        'Execution follows the stage order from top to bottom. If a stage fails, the next one is skipped and the pipeline is marked failed. That behavior matters because problems surface as early as possible, not after the app has already been deployed.',
+        { type: 'h2', text: 'Why the Jenkinsfile Matters for Teams' },
+        'Several reasons turned the Jenkinsfile into a standard rather than a trend:',
+        {
+          type: 'list',
+          items: [
+            'Consistency. Everyone runs exactly the same steps, because the pipeline no longer depends on each developer\u2019s memory or habits.',
+            'Version controlled. Pipeline changes are recorded in Git, can be compared, and can be reverted like any other code.',
+            'Less human error. Manual deploys are prone to skipped steps. With a Jenkinsfile, the sequence from build to deploy runs on a machine without starting over each time.',
+            'Easy to review. Pipeline changes can be discussed in pull requests, just like feature changes.',
+            'Easy to replicate. A new repository can reuse the same Jenkinsfile pattern without rebuilding the configuration from scratch.',
+          ],
+        },
+        'In short, a Jenkinsfile is not just an extra configuration file. It is the living documentation of how a team ships software. As long as the file is maintained alongside the code, the pipeline keeps reflecting the process actually used, not a process that lives only in someone\u2019s head.',
+      ],
+    },
+  },
   {
     slug: 'openclaw-gateway-untuk-agen-ai',
     date: '2026-11-11',

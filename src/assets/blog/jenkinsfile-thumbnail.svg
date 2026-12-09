@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustrasi pipeline CI/CD: commit, build, test, deploy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#010736"/>
+      <stop offset="0.55" stop-color="#0d1c42"/>
+      <stop offset="1" stop-color="#010736"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#fcf1d0" stop-opacity="0.2"/>
+      <stop offset="0.6" stop-color="#5c78c4" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#010736" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#fcf1d0" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcf1d0" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#fcf1d0" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" fill="#fcf1d0">
+    <text x="64" y="76" font-size="15" letter-spacing="6" opacity="0.55">03 / PIPELINE AS CODE</text>
+    <text x="64" y="620" font-size="13" letter-spacing="4" opacity="0.4">JENKINSFILE / COMMIT / BUILD / TEST / DEPLOY</text>
+  </g>
+
+  <g stroke="url(#wire)" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M300 337 L390 337"/>
+    <path d="M490 337 L520 337"/>
+    <path d="M620 337 L650 337"/>
+    <path d="M750 337 L780 337"/>
+    <path d="M880 337 L910 337"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.8" fill="#c9d3e8">
+    <g>
+      <rect x="120" y="303" width="180" height="68" rx="14" fill="#0d1c42" stroke="#fcf1d0" stroke-opacity="0.28"/>
+      <text x="210" y="332" text-anchor="middle" fill="#fcf1d0" font-size="14">Jenkinsfile</text>
+      <text x="210" y="352" text-anchor="middle" fill="#9fb4dc" font-size="10" letter-spacing="1.4">in repository</text>
+    </g>
+    <g>
+      <rect x="390" y="303" width="100" height="68" rx="14" fill="#22396f" stroke="#fcf1d0" stroke-opacity="0.35"/>
+      <text x="440" y="342" text-anchor="middle" fill="#e8eefb">01</text>
+    </g>
+    <g>
+      <rect x="520" y="303" width="100" height="68" rx="14" fill="#22396f" stroke="#fcf1d0" stroke-opacity="0.35"/>
+      <text x="570" y="342" text-anchor="middle" fill="#e8eefb">02</text>
+    </g>
+    <g>
+      <rect x="650" y="303" width="100" height="68" rx="14" fill="#22396f" stroke="#fcf1d0" stroke-opacity="0.35"/>
+      <text x="700" y="342" text-anchor="middle" fill="#e8eefb">03</text>
+    </g>
+    <g>
+      <rect x="780" y="303" width="100" height="68" rx="14" fill="#22396f" stroke="#fcf1d0" stroke-opacity="0.35"/>
+      <text x="830" y="342" text-anchor="middle" fill="#e8eefb">04</text>
+    </g>
+    <g>
+      <rect x="910" y="293" width="170" height="88" rx="18" fill="#22396f" stroke="#fcf1d0" stroke-opacity="0.55"/>
+      <text x="995" y="332" text-anchor="middle" fill="#fcf1d0" font-size="14">DEPLOY</text>
+      <text x="995" y="352" text-anchor="middle" fill="#9fb4dc" font-size="10" letter-spacing="1.4">production</text>
+    </g>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.6" fill="#9fb4dc">
+    <text x="440" y="398" text-anchor="middle">build</text>
+    <text x="570" y="398" text-anchor="middle">test</text>
+    <text x="700" y="398" text-anchor="middle">scan</text>
+    <text x="830" y="398" text-anchor="middle">package</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#fcf1d0" opacity="0.55">
+    <text x="64" y="200">pipeline {</text>
+    <text x="96" y="224">agent any</text>
+    <text x="96" y="248">stages { ... }</text>
+    <text x="64" y="272">}</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="674" fill="none" stroke="#fcf1d0" stroke-opacity="0.12"/>
+</svg>
