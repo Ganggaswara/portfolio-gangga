@@ -79,26 +79,46 @@ export function BlogPostPage() {
         </div>
 
         <article className="prose-futur mt-9">
-          {post.body.map((par, i) => (
-            <Fragment key={i}>
-              <p>{par}</p>
-              {post.figure && post.figureAfter === i + 1 ? (
-                <figure className="mt-8">
-                  <div className="overflow-hidden rounded-2xl border border-white/12">
-                    <img
-                      src={post.figure.image}
-                      alt={post.figure.caption}
-                      loading="lazy"
-                      className="w-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="mt-3 border-l-2 border-electric/50 pl-3 text-[0.78rem] leading-relaxed text-slate-400">
-                    {post.figure.caption}
-                  </figcaption>
-                </figure>
-              ) : null}
-            </Fragment>
-          ))}
+          {post.body.map((block, i) => {
+            const content =
+              typeof block === 'string' ? (
+                <p>{block}</p>
+              ) : block.type === 'h2' ? (
+                <h2>{block.text}</h2>
+              ) : block.type === 'h3' ? (
+                <h3>{block.text}</h3>
+              ) : block.type === 'list' ? (
+                <ul>
+                  {block.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <pre>
+                  <code>{block.code}</code>
+                </pre>
+              );
+            return (
+              <Fragment key={i}>
+                {content}
+                {post.figure && post.figureAfter === i + 1 ? (
+                  <figure className="mt-8">
+                    <div className="overflow-hidden rounded-2xl border border-white/12">
+                      <img
+                        src={post.figure.image}
+                        alt={post.figure.caption}
+                        loading="lazy"
+                        className="w-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3 border-l-2 border-electric/50 pl-3 text-[0.78rem] leading-relaxed text-slate-400">
+                      {post.figure.caption}
+                    </figcaption>
+                  </figure>
+                ) : null}
+              </Fragment>
+            );
+          })}
         </article>
 
         <div className="glass mt-12 flex flex-col items-start gap-3 p-7">

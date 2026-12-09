@@ -7,6 +7,14 @@ import openclawCover from '../assets/blog/openclaw-hero.webp';
 
 export type Cover = 'aurora' | 'grid' | 'beam';
 
+export type Block =
+  | { type: 'h2'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'code'; code: string; lang?: string };
+
+export type BodyBlock = string | Block;
+
 interface RawPost {
   slug: string;
   date: string;
@@ -18,7 +26,7 @@ interface RawPost {
   figureAfter?: number;
   title: Record<Lang, string>;
   excerpt: Record<Lang, string>;
-  body: Record<Lang, string[]>;
+  body: Record<Lang, BodyBlock[]>;
 }
 
 const posts: RawPost[] = [
@@ -187,7 +195,7 @@ export interface Post {
   figureAfter?: number;
   title: string;
   excerpt: string;
-  body: string[];
+  body: BodyBlock[];
 }
 
 export function localizedPosts(lang: Lang): Post[] {
